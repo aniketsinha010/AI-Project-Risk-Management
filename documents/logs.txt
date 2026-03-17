@@ -1,0 +1,65 @@
+[ 2025-07-15 21:23:41,720 ] Line : 1025 | Logger : httpx - [Module: _client] - INFO - HTTP Request: GET https://dagshub.com/api/v1/user "HTTP/1.1 200 OK"
+[ 2025-07-15 21:23:41,735 ] Line : 107 | Logger : dagshub - [Module: helpers] - INFO - Accessing as aniketsinha010
+[ 2025-07-15 21:23:42,719 ] Line : 1025 | Logger : httpx - [Module: _client] - INFO - HTTP Request: GET https://dagshub.com/api/v1/repos/aniketsinha010/P3-Network-Security "HTTP/1.1 200 OK"
+[ 2025-07-15 21:23:43,670 ] Line : 1025 | Logger : httpx - [Module: _client] - INFO - HTTP Request: GET https://dagshub.com/api/v1/user "HTTP/1.1 200 OK"
+[ 2025-07-15 21:23:43,686 ] Line : 107 | Logger : dagshub - [Module: helpers] - INFO - Initialized MLflow to track repo "aniketsinha010/P3-Network-Security"
+[ 2025-07-15 21:23:43,686 ] Line : 107 | Logger : dagshub - [Module: helpers] - INFO - Repository aniketsinha010/P3-Network-Security initialized!
+[ 2025-07-15 21:23:43,686 ] Line : 26 | Logger : root - [Module: main] - INFO - Initiating Data Ingestion
+[ 2025-07-15 21:23:43,686 ] Line : 99 | Logger : root - [Module: data_ingestion] - INFO - Data Ingestion process started.
+[ 2025-07-15 21:23:43,686 ] Line : 35 | Logger : root - [Module: data_ingestion] - INFO - Connecting to MongoDB - Database: Project3-Network-Security, Collection: NetworkData
+[ 2025-07-15 21:23:48,358 ] Line : 42 | Logger : root - [Module: data_ingestion] - INFO - Data fetched from MongoDB
+[ 2025-07-15 21:23:48,389 ] Line : 50 | Logger : root - [Module: data_ingestion] - INFO - Dropped '_id' column and replaced missing values after converting to dataframe
+[ 2025-07-15 21:23:48,694 ] Line : 66 | Logger : root - [Module: data_ingestion] - INFO - Saved dataframe to feature store at: Artifacts\2025_07_15_21_23_34\data_ingestion\feature_store\NetworkData.csv
+[ 2025-07-15 21:23:48,694 ] Line : 76 | Logger : root - [Module: data_ingestion] - INFO - Train Test Split initiated
+[ 2025-07-15 21:23:48,705 ] Line : 81 | Logger : root - [Module: data_ingestion] - INFO - Performed train test split on the dataframe
+[ 2025-07-15 21:23:48,705 ] Line : 86 | Logger : root - [Module: data_ingestion] - INFO - Exporting train and test file path
+[ 2025-07-15 21:23:49,021 ] Line : 89 | Logger : root - [Module: data_ingestion] - INFO - Exported train and test file path
+[ 2025-07-15 21:23:49,022 ] Line : 108 | Logger : root - [Module: data_ingestion] - INFO - DataIngestionArtifact created with train path: Artifacts\2025_07_15_21_23_34\data_ingestion\ingested\train.csv and test path: Artifacts\2025_07_15_21_23_34\data_ingestion\ingested\test.csv
+[ 2025-07-15 21:23:49,022 ] Line : 109 | Logger : root - [Module: data_ingestion] - INFO - Data Ingestion Process Complete
+[ 2025-07-15 21:23:49,023 ] Line : 28 | Logger : root - [Module: main] - INFO - Data Ingestion Completed
+[ 2025-07-15 21:23:49,023 ] Line : 29 | Logger : root - [Module: main] - INFO - DataIngestionArtifact(train_file_path='Artifacts\\2025_07_15_21_23_34\\data_ingestion\\ingested\\train.csv', test_file_path='Artifacts\\2025_07_15_21_23_34\\data_ingestion\\ingested\\test.csv')
+[ 2025-07-15 21:23:49,033 ] Line : 33 | Logger : root - [Module: main] - INFO - Initiating Data Validation
+[ 2025-07-15 21:23:49,033 ] Line : 98 | Logger : root - [Module: data_validation] - INFO - Data Validation process started.
+[ 2025-07-15 21:23:49,033 ] Line : 102 | Logger : root - [Module: data_validation] - INFO - Reading data from train & test file paths
+[ 2025-07-15 21:23:49,221 ] Line : 107 | Logger : root - [Module: data_validation] - INFO - Validating number of columns in train and test datasets...
+[ 2025-07-15 21:23:49,221 ] Line : 51 | Logger : root - [Module: data_validation] - INFO - Expected number of columns according to schema : 31
+[ 2025-07-15 21:23:49,221 ] Line : 52 | Logger : root - [Module: data_validation] - INFO - Actual number of columns in the dataframe : 31
+[ 2025-07-15 21:23:49,221 ] Line : 51 | Logger : root - [Module: data_validation] - INFO - Expected number of columns according to schema : 31
+[ 2025-07-15 21:23:49,221 ] Line : 52 | Logger : root - [Module: data_validation] - INFO - Actual number of columns in the dataframe : 31
+[ 2025-07-15 21:23:49,221 ] Line : 115 | Logger : root - [Module: data_validation] - INFO - Column count validation passed.
+[ 2025-07-15 21:23:49,221 ] Line : 119 | Logger : root - [Module: data_validation] - INFO - Checking dataset drift between
+[ 2025-07-15 21:23:49,547 ] Line : 84 | Logger : root - [Module: data_validation] - INFO - Drift report saved at: Artifacts\2025_07_15_21_23_34\data_validation\drift_report\report.yaml
+[ 2025-07-15 21:23:49,547 ] Line : 88 | Logger : root - [Module: data_validation] - INFO - Drift detected in 0 out of 31 columns 
+[ 2025-07-15 21:23:49,547 ] Line : 89 | Logger : root - [Module: data_validation] - INFO - Drift Fraction : 0.0
+[ 2025-07-15 21:23:49,547 ] Line : 124 | Logger : root - [Module: data_validation] - INFO - No data drift detected. Proceeding to save validated datasets.
+[ 2025-07-15 21:23:49,817 ] Line : 139 | Logger : root - [Module: data_validation] - INFO - Train data saved to: Artifacts\2025_07_15_21_23_34\data_validation\validated\train.csv
+[ 2025-07-15 21:23:49,817 ] Line : 140 | Logger : root - [Module: data_validation] - INFO - Test data saved to: Artifacts\2025_07_15_21_23_34\data_validation\validated\test.csv
+[ 2025-07-15 21:23:49,817 ] Line : 35 | Logger : root - [Module: main] - INFO - Data Validation Completed
+[ 2025-07-15 21:23:49,817 ] Line : 36 | Logger : root - [Module: main] - INFO - DataValidationArtifact(validation_status=True, valid_train_file_path='Artifacts\\2025_07_15_21_23_34\\data_validation\\validated\\train.csv', valid_test_file_path='Artifacts\\2025_07_15_21_23_34\\data_validation\\validated\\test.csv', invalid_train_file_path=None, invalid_test_file_path=None, drift_report_file_path='Artifacts\\2025_07_15_21_23_34\\data_validation\\drift_report\\report.yaml')
+[ 2025-07-15 21:23:49,817 ] Line : 40 | Logger : root - [Module: main] - INFO - Initiating Data Transformation
+[ 2025-07-15 21:23:49,817 ] Line : 57 | Logger : root - [Module: data_transformation] - INFO - Data Transformation process started.
+[ 2025-07-15 21:23:49,961 ] Line : 60 | Logger : root - [Module: data_transformation] - INFO - Completed reading train & test data
+[ 2025-07-15 21:23:49,961 ] Line : 64 | Logger : root - [Module: data_transformation] - INFO - Separating input features and target column: Result
+[ 2025-07-15 21:23:49,968 ] Line : 69 | Logger : root - [Module: data_transformation] - INFO - Separation successful.
+[ 2025-07-15 21:23:49,968 ] Line : 72 | Logger : root - [Module: data_transformation] - INFO - Replacing -1 with 0 in target column
+[ 2025-07-15 21:23:49,968 ] Line : 75 | Logger : root - [Module: data_transformation] - INFO - Replacement completed.
+[ 2025-07-15 21:23:49,968 ] Line : 78 | Logger : root - [Module: data_transformation] - INFO - Creating preprocessing pipeline using KNNImputer.
+[ 2025-07-15 21:23:49,968 ] Line : 44 | Logger : root - [Module: data_transformation] - INFO - Entered get_data_transformer_object method
+[ 2025-07-15 21:23:49,968 ] Line : 46 | Logger : root - [Module: data_transformation] - INFO - Initialised KNN Imputer with parameters : {'missing_values': nan, 'n_neighbors': 3, 'weights': 'uniform'}
+[ 2025-07-15 21:23:49,968 ] Line : 80 | Logger : root - [Module: data_transformation] - INFO - Fitting preprocessor on training data.
+[ 2025-07-15 21:23:49,983 ] Line : 82 | Logger : root - [Module: data_transformation] - INFO - Transforming test data using fitted preprocessor.
+[ 2025-07-15 21:23:49,983 ] Line : 86 | Logger : root - [Module: data_transformation] - INFO - Merging transformed input features with target column.
+[ 2025-07-15 21:23:49,995 ] Line : 91 | Logger : root - [Module: data_transformation] - INFO - Saving transformed training and testing arrays.
+[ 2025-07-15 21:23:49,999 ] Line : 94 | Logger : root - [Module: data_transformation] - INFO - Saving preprocessor object.
+[ 2025-07-15 21:23:49,999 ] Line : 42 | Logger : root - [Module: main] - INFO - Data Transformation Completed
+[ 2025-07-15 21:23:49,999 ] Line : 43 | Logger : root - [Module: main] - INFO - DataTransformationArtifact(transformed_object_file_path='Artifacts\\2025_07_15_21_23_34\\data_transformation\\transformed_object\\preprocessor.pkl', transformed_train_file_path='Artifacts\\2025_07_15_21_23_34\\data_transformation\\transformed_data\\train.npy', transformed_test_file_path='Artifacts\\2025_07_15_21_23_34\\data_transformation\\transformed_data\\test.npy')
+[ 2025-07-15 21:23:49,999 ] Line : 47 | Logger : root - [Module: main] - INFO - Initiating Model Training
+[ 2025-07-15 21:23:58,817 ] Line : 37 | Logger : root - [Module: evaluation] - INFO - Model: Logistic Regression | Best Params: {'C': 0.1} | Train F1: 0.9372 | Test F1: 0.9327
+[ 2025-07-15 21:23:59,538 ] Line : 37 | Logger : root - [Module: evaluation] - INFO - Model: Decision Tree | Best Params: {'max_depth': 10} | Train F1: 0.9629 | Test F1: 0.9569
+[ 2025-07-15 21:24:03,207 ] Line : 37 | Logger : root - [Module: evaluation] - INFO - Model: Random Forest | Best Params: {'max_depth': 10, 'n_estimators': 50} | Train F1: 0.9654 | Test F1: 0.9612
+[ 2025-07-15 21:24:04,967 ] Line : 37 | Logger : root - [Module: evaluation] - INFO - Model: XGBoost | Best Params: {'learning_rate': 0.1, 'n_estimators': 50} | Train F1: 0.9625 | Test F1: 0.9585
+[ 2025-07-15 21:24:04,967 ] Line : 136 | Logger : root - [Module: model_trainer] - INFO - Best Model Selected: Random Forest | Test F1 Score: 0.9612 | Best Hyperparameters: {'max_depth': 10, 'n_estimators': 50}
+[ 2025-07-15 21:24:17,498 ] Line : 74 | Logger : root - [Module: model_trainer] - INFO - Logged Random Forest to MLflow with run metrics.
+[ 2025-07-15 21:24:19,544 ] Line : 177 | Logger : root - [Module: model_trainer] - INFO - Final model saved to: final_model\model.pkl
+[ 2025-07-15 21:24:19,544 ] Line : 49 | Logger : root - [Module: main] - INFO - Model Training Successful
+[ 2025-07-15 21:24:19,544 ] Line : 50 | Logger : root - [Module: main] - INFO - ModelTrainerArtifact(trained_model_file_path='Artifacts\\2025_07_15_21_23_34\\model_trainer\\trained_model\\model.pkl', trained_metrics_artifact=ClassificationMetricsArtifact(f1_score=0.965427657873701, precision=0.9504853095487933, recall=0.9808473199783433), test_metrics_artifact=ClassificationMetricsArtifact(f1_score=0.9612155137944822, precision=0.946953781512605, recall=0.975913396481732))
